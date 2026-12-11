@@ -6,8 +6,7 @@ export const landmarks = [
     description:
       'A hillside heritage house overlooking the sea, once a summer retreat for the Lopez family and now one of Guimaras’ most evocative landmarks.',
     detail: 'Historic architecture · Sea views',
-    image:
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=82'
+    image: '/roca-encantada.png'
   },
   {
     name: 'Guisi Lighthouse',

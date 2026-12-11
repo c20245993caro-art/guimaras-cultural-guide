@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# Guimaras Cultural Guide
+
+A multi-page cultural heritage, local tourism, and festival guide for Guimaras Island Province, built with Astro, Tailwind CSS, GSAP, and Vercel.
+
+## Routes
+
+- `/` — destination hero, overview, landmark preview, festival preview, and route prompts
+- `/landmarks` — six heritage, landmark, and natural attraction cards
+- `/festivals` — four annual cultural events and visitor etiquette tips
+- `/visit` — travel information and tourism inquiry form
+- `/thanks` and `/error` — server-form confirmation pages
+
+## Architecture
+
+- `src/layouts/BaseLayout.astro` — document shell, theme boot, header, footer, and animation entry
+- `src/components/` — reusable header, footer, section, page banner, cards, and contact form
+- `src/data/` — structured landmark and festival arrays
+- `src/scripts/animations.js` — page-safe GSAP and ScrollTrigger motion
+- `src/pages/api/contact.js` — server-side validated Resend endpoint
+
+## Local setup
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Node 22.23.4 or newer is required.
 
-## 🚀 Project Structure
+## Environment variables
 
-Inside of your Astro project, you'll see the following folders and files:
+Copy `.env.example` to `.env` for local contact-form testing:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+cp .env.example .env
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` in `.env` and in the Vercel Project Settings. Never commit real secrets.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Production
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm run build
+```
 
-## 🧞 Commands
+The project uses `@astrojs/vercel` with server output. The contact endpoint is intentionally not prerendered.
 
-All commands are run from the root of the project, from a terminal:
+## Quality checks
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Responsive mobile navigation and layouts
+- Persistent localStorage dark mode
+- Reduced-motion GSAP guard
+- Server-side form validation and hidden honeypot
+- Semantic landmarks, headings, labels, and navigation

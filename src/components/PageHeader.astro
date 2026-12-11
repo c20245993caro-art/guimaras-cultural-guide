@@ -1,0 +1,27 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  image = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=84'
+} = Astro.props;
+---
+
+<section
+  class="page-header"
+  style={`--header-image: url('${image}')`}
+>
+  <div class="page-header-overlay"></div>
+  <div class="container-shell page-header-content">
+    <p class="eyebrow light">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+</section>

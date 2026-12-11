@@ -1,0 +1,31 @@
+---
+interface Festival {
+  name: string;
+  date: string;
+  place: string;
+  description: string;
+  highlights: string[];
+  color: string;
+}
+
+interface Props {
+  item: Festival;
+}
+
+const { item } = Astro.props;
+---
+
+<article class:list={['festival-card', 'reveal', `festival-${item.color}`]}>
+  <div class="festival-date">
+    <span>When</span>
+    <strong>{item.date}</strong>
+  </div>
+  <div class="festival-body">
+    <p class="card-location">{item.place}</p>
+    <h3>{item.name}</h3>
+    <p>{item.description}</p>
+    <ul>
+      {item.highlights.map((highlight) => <li>{highlight}</li>)}
+    </ul>
+  </div>
+</article>

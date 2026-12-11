@@ -1,0 +1,46 @@
+<section class="contact-panel" aria-labelledby="contact-title">
+  <div>
+    <p class="eyebrow">Tourism inquiry</p>
+    <h2 id="contact-title">Plan your visit with the desk</h2>
+    <p>
+      Ask about routes, seasonal conditions, accessibility, or the best island experience for your group.
+      We reply within two working days.
+    </p>
+  </div>
+
+  <form action="/api/contact" method="POST" class="contact-form">
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form-row">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" minlength="2" maxlength="80" required />
+    </div>
+
+    <div class="form-row">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" maxlength="254" required />
+    </div>
+
+    <div class="form-row">
+      <label for="month">Preferred month</label>
+      <select id="month" name="month">
+        <option value="">Choose a month</option>
+        <option>January</option><option>February</option><option>March</option>
+        <option>April</option><option>May</option><option>June</option>
+        <option>July</option><option>August</option><option>September</option>
+        <option>October</option><option>November</option><option>December</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="5" minlength="10" maxlength="1500" required></textarea>
+      <small>10–1,500 characters</small>
+    </div>
+
+    <button type="submit" class="button button-primary">Send inquiry</button>
+  </form>
+</section>

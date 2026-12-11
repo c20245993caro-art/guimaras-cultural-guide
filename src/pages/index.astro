@@ -1,16 +1,93 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+
+const featuredLandmarks = landmarks.slice(0, 3);
+const featuredFestivals = festivals.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Guimaras Island Province"
+  description="A cultural heritage, local tourism, and festival guide to Guimaras Island Province."
+>
+  <section class="hero">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div id="home-hero-content" class="container-shell hero-content">
+      <p class="eyebrow light">Island province · Western Visayas</p>
+      <h1>Guimaras,<br />where heritage meets the sea.</h1>
+      <p class="hero-tagline">
+        Discover mango orchards, sacred hills, coastal legends, and festivals shaped by island life.
+      </p>
+      <a href="/landmarks" class="button button-primary">Explore the island</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll to discover <span>↓</span></div>
+  </section>
+
+  <Section
+    eyebrow="Destination overview"
+    title="Small island. Deep stories."
+    description="Guimaras is a province of gentle coastlines, working communities, and living traditions. This guide connects the places, celebrations, and practical details that make a visit meaningful."
+  >
+    <div class="overview-grid">
+      <article class="overview-card reveal">
+        <span>01</span>
+        <h3>Heritage in place</h3>
+        <p>Historic estates, Spanish-era ruins, pilgrimage hills, and monastic grounds tell the island’s layered story.</p>
+      </article>
+      <article class="overview-card reveal">
+        <span>02</span>
+        <h3>Culture in motion</h3>
+        <p>Island festivals bring together mango growers, fisherfolk, dancers, artisans, and visiting families.</p>
+      </article>
+      <article class="overview-card reveal">
+        <span>03</span>
+        <h3>Travel thoughtfully</h3>
+        <p>Plan around the weather, respect sacred spaces, and support community-owned experiences and local produce.</p>
+      </article>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Featured highlights"
+    title="Three places to begin"
+    description="Start with a historic estate, a coastal lighthouse, and a hilltop pilgrimage site."
+  >
+    <div class="card-grid">
+      {featuredLandmarks.map((item) => <LandmarkCard item={item} />)}
+    </div>
+    <div class="section-action">
+      <a href="/landmarks" class="text-link">View all heritage sites <span>→</span></a>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Festival preview"
+    title="The island’s calendar has a rhythm"
+    description="From mango season in May to Lenten devotion and coastal celebrations, culture is best experienced in community."
+  >
+    <div class="festival-grid">
+      {featuredFestivals.map((item) => <FestivalCard item={item} />)}
+    </div>
+    <div class="section-action">
+      <a href="/festivals" class="text-link">Explore the full calendar <span>→</span></a>
+    </div>
+  </Section>
+
+  <section class="explore-prompt">
+    <div class="container-shell explore-inner reveal">
+      <p class="eyebrow light">Ready to wander?</p>
+      <h2>Choose a route through Guimaras.</h2>
+      <p>Pair heritage stops with a festival date or build practical travel details into your island itinerary.</p>
+      <div class="prompt-links">
+        <a href="/landmarks" class="button button-light">Heritage & landmarks</a>
+        <a href="/festivals" class="button button-outline-light">Festivals & calendar</a>
+        <a href="/visit" class="button button-outline-light">Visitor guide</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

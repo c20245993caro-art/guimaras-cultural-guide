@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout
+  title="Festivals & Cultural Calendar"
+  description="A cultural calendar for annual festivals, parades, and events in Guimaras."
+>
+  <PageHeader
+    eyebrow="Festivals & cultural calendar"
+    title="Celebrate with the island"
+    description="Plan around community gatherings that honor faith, harvest, coastline, and the creativity of Guimaras."
+    image="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1800&q=84"
+  />
+
+  <Section
+    eyebrow="Annual showcases"
+    title="A year of island celebration"
+    description="Dates may shift with local schedules; confirm details with the provincial tourism office before traveling."
+  >
+    <div class="festival-grid">
+      {festivals.map((item) => <FestivalCard item={item} />)}
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Visitor etiquette"
+    title="Festival travel tips"
+    description="Good festival etiquette makes room for both celebration and community."
+  >
+    <div class="tips-grid">
+      <article class="tip-card reveal"><span>01</span><h3>Ask before filming</h3><p>Request permission before close-up photos or videos of performers, rituals, and families.</p></article>
+      <article class="tip-card reveal"><span>02</span><h3>Dress for the setting</h3><p>Choose modest, comfortable clothing for churches, pilgrimage routes, and community ceremonies.</p></article>
+      <article class="tip-card reveal"><span>03</span><h3>Follow the crowd safely</h3><p>Keep valuables secure, use designated crossings, and stay clear of parade vehicles and dancers.</p></article>
+      <article class="tip-card reveal"><span>04</span><h3>Buy local</h3><p>Choose community stalls and island producers; carry reusable bottles and take litter with you.</p></article>
+    </div>
+  </Section>
+</BaseLayout>
